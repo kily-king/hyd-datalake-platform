@@ -1,15 +1,19 @@
 #-------------------------------------------------------------------------------
-# KMS key for Data Lake encryption
+# KMS CMK for Data Lake encryption (S3, Glue, Lake Formation)
 #-------------------------------------------------------------------------------
 
 resource "aws_kms_key" "datalake" {
   description             = "KMS key for Data Lake S3 and Glue encryption"
   enable_key_rotation     = true
   deletion_window_in_days = 30
+  key_usage               = "ENCRYPT_DECRYPT"
+  customer_master_key_spec = "SYMMETRIC_DEFAULT"
+  is_enabled              = true
 
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
+      # Full administrative access for account root
       {
         Sid    = "EnableRootPermissions"
         Effect = "Allow"
@@ -19,6 +23,8 @@ resource "aws_kms_key" "datalake" {
         Action   = "kms:*"
         Resource = "*"
       },
+
+      # Allow AWS services used by the data lake platform
       {
         Sid    = "AllowAWSServiceUsage"
         Effect = "Allow"

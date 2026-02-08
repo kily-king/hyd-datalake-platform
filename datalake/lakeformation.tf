@@ -1,8 +1,14 @@
+#-------------------------------------------------------------------------------
+# Lake Formation configuration
+#-------------------------------------------------------------------------------
+
 resource "aws_lakeformation_data_lake_settings" "this" {
   admins = [
     aws_iam_role.datalake_admin.arn
   ]
 }
+
+# Register S3 buckets as Lake Formation resources
 
 resource "aws_lakeformation_resource" "raw" {
   arn = aws_s3_bucket.raw.arn

@@ -3,34 +3,28 @@
 #-------------------------------------------------------------------------------
 
 resource "aws_glue_catalog_database" "raw" {
-  name = "${var.environment}_raw"
-
+  name        = "${var.environment}_raw"
   description = "Raw data layer for ${var.environment} data lake"
 
-  tags = merge(
-    local.tags,
-    { layer = "raw" }
-  )
+  tags = merge(local.tags, {
+    layer = "raw"
+  })
 }
 
 resource "aws_glue_catalog_database" "processed" {
-  name = "${var.environment}_processed"
-
+  name        = "${var.environment}_processed"
   description = "Processed data layer for ${var.environment} data lake"
 
-  tags = merge(
-    local.tags,
-    { layer = "processed" }
-  )
+  tags = merge(local.tags, {
+    layer = "processed"
+  })
 }
 
 resource "aws_glue_catalog_database" "curated" {
-  name = "${var.environment}_curated"
-
+  name        = "${var.environment}_curated"
   description = "Curated data layer for ${var.environment} data lake"
 
-  tags = merge(
-    local.tags,
-    { layer = "curated" }
-  )
+  tags = merge(local.tags, {
+    layer = "curated"
+  })
 }

@@ -3,7 +3,8 @@
 #-------------------------------------------------------------------------------
 
 resource "aws_s3_bucket" "raw" {
-  bucket = "${local.name_prefix}-raw-${var.account_id}"
+  bucket        = "${local.name_prefix}-raw-${var.account_id}"
+  force_destroy = false
 
   tags = merge(
     local.tags,
@@ -12,7 +13,8 @@ resource "aws_s3_bucket" "raw" {
 }
 
 resource "aws_s3_bucket" "processed" {
-  bucket = "${local.name_prefix}-processed-${var.account_id}"
+  bucket        = "${local.name_prefix}-processed-${var.account_id}"
+  force_destroy = false
 
   tags = merge(
     local.tags,
@@ -21,7 +23,8 @@ resource "aws_s3_bucket" "processed" {
 }
 
 resource "aws_s3_bucket" "curated" {
-  bucket = "${local.name_prefix}-curated-${var.account_id}"
+  bucket        = "${local.name_prefix}-curated-${var.account_id}"
+  force_destroy = false
 
   tags = merge(
     local.tags,
@@ -64,6 +67,8 @@ resource "aws_s3_bucket_versioning" "curated" {
 resource "aws_s3_bucket_server_side_encryption_configuration" "raw" {
   bucket = aws_s3_bucket.raw.id
 
+  depends_on = [aws_kms_key.datalake]
+
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm     = "aws:kms"
@@ -74,6 +79,8 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "raw" {
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "processed" {
   bucket = aws_s3_bucket.processed.id
+
+  depends_on = [aws_kms_key.datalake]
 
   rule {
     apply_server_side_encryption_by_default {
@@ -86,6 +93,8 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "processed" {
 resource "aws_s3_bucket_server_side_encryption_configuration" "curated" {
   bucket = aws_s3_bucket.curated.id
 
+  depends_on = [aws_kms_key.datalake]
+
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm     = "aws:kms"
@@ -95,7 +104,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "curated" {
 }
 
 #-------------------------------------------------------------------------------
-# Block Public Access
+# Block Public Access (Mandatory for Data Lake)
 #-------------------------------------------------------------------------------
 
 resource "aws_s3_bucket_public_access_block" "raw" {
