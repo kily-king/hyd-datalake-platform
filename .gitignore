@@ -1,24 +1,33 @@
-# Terraform files
+# -------------------------------------------------------------------
+# Terraform
+# -------------------------------------------------------------------
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfplan
 *.tfplan.*
+
+# Terraform CLI config (local only)
 .terraformrc
 terraform.rc
 
-# Crash log files
+# -------------------------------------------------------------------
+# Crash logs
+# -------------------------------------------------------------------
 crash.log
 crash.*.log
 
-# Ignore override files (local-only Terraform overrides)
+# -------------------------------------------------------------------
+# Terraform override files (local experimentation only)
+# -------------------------------------------------------------------
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-# OS specific files
+# -------------------------------------------------------------------
+# OS files
+# -------------------------------------------------------------------
 .DS_Store
 .DS_Store?
 ._*
@@ -27,14 +36,27 @@ override.tf.json
 ehthumbs.db
 Thumbs.db
 
-# IDE specific files
+# -------------------------------------------------------------------
+# IDE / Editor
+# -------------------------------------------------------------------
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# Environment files
+# -------------------------------------------------------------------
+# Environment / secrets files
+# -------------------------------------------------------------------
 .env
 .env.local
 .env.*.local
+
+# Terraform state
+terraform.tfstate
+terraform.tfstate.*
+.terraform/
+
+# Local trust / secrets
+github-oidc-trust.json
+backend.tf.disabled
