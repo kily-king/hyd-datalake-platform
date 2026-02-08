@@ -1,0 +1,39 @@
+name: Terraform Datalake Deploy
+
+on:
+  workflow_dispatch:   # manual trigger from GitHub UI
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write     # REQUIRED for OIDC
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::717279717110:role/github-actions-terraform-datalake
+          aws-region: ap-south-1
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.7
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: datalake
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: datalake
+
+      - name: Terraform Plan
+        run: terraform plan -var-file=environments/personal.tfvars
+        working-directory: datalake
